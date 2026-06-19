@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vuln-pipeline"
+version = "0.1.0"
+description = "Pensure prototype: a tool-agnostic vulnerability-scanning pipeline (ZAP scan -> judge agent -> S3 -> FastAPI)."
+requires-python = ">=3.10"
+dependencies = [
+    # Orchestration: agents, handoffs, guardrails. The [litellm] extra is what
+    # lets the SDK run on Gemini (provider-agnostic) — see CLAUDE.md §2.
+    "openai-agents[litellm]",
+    # OWASP ZAP client — the maintained one, NOT python-owasp-zap-v2.4.
+    "zaproxy",
+    # S3 storage for findings.
+    "boto3",
+    # The trigger endpoint + server.
+    "fastapi",
+    "uvicorn",
+    # The finding schema / contract.
+    "pydantic>=2",
+    # Loads .env locally.
+    "python-dotenv",
+    # The judge's verify tool re-fetches the target over HTTP.
+    "httpx",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["vuln_pipeline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets the tests import `vuln_pipeline` without an install step.
+pythonpath = ["."]

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.env
+.pytest_cache/
+tests/
+frontend/node_modules/
+frontend/.nuxt/
+frontend/.nitro/
+frontend/.output/
+Frontend_Design_Document/
+*.md
+Dockerfile
+.dockerignore
